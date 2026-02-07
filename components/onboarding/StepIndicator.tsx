@@ -16,7 +16,11 @@ export function StepIndicator({ step, total = 3 }: StepIndicatorProps) {
           <View
             key={current}
             className={`h-2 w-12 rounded-full ${
-              isActive ? 'bg-blue-600' : isComplete ? 'bg-blue-400' : 'bg-slate-200 dark:bg-slate-700'
+              isActive
+                ? 'bg-blue-600'
+                : isComplete
+                  ? 'bg-blue-400'
+                  : 'bg-slate-200 dark:bg-slate-700'
             }`}
           />
         );

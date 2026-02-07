@@ -3,8 +3,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 
 type SessionUser = {
+  id?: string;
   name?: string | null;
+  email?: string;
   avatarUrl?: string | null;
+  position?: string | null;
   onboardingCompleted?: boolean | null;
 };
 

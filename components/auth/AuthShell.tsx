@@ -13,8 +13,8 @@ export function AuthShell({ children }: AuthShellProps) {
   return (
     <SafeAreaView className="flex-1 bg-slate-50 dark:bg-slate-950">
       <View className="absolute inset-0">
-        <View className="absolute -top-24 -left-20 h-64 w-64 rounded-full bg-blue-500/10" />
-        <View className="absolute -top-28 -right-16 h-72 w-72 rounded-full bg-indigo-500/10" />
+        <View className="absolute -left-20 -top-24 h-64 w-64 rounded-full bg-blue-500/10" />
+        <View className="absolute -right-16 -top-28 h-72 w-72 rounded-full bg-indigo-500/10" />
         <View className="absolute -bottom-24 -left-12 h-80 w-80 rounded-full bg-sky-500/10" />
       </View>
 

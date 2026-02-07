@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Pressable,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { Link, router, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 
@@ -60,7 +53,10 @@ export default function VerifyEmailScreen() {
       Alert.alert('Verified', 'Email verified successfully. You can sign in now.');
       router.replace('/(auth)/sign-in');
     } catch (error) {
-      Alert.alert('Verification failed', error instanceof Error ? error.message : 'Something went wrong');
+      Alert.alert(
+        'Verification failed',
+        error instanceof Error ? error.message : 'Something went wrong'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -100,15 +96,17 @@ export default function VerifyEmailScreen() {
           <View className="mb-4 h-12 w-12 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-950/40">
             <Feather name="mail" size={20} color="#60a5fa" />
           </View>
-          <Text className="text-2xl font-bold text-slate-900 dark:text-white">Verify your email</Text>
-          <Text className="mt-2 text-sm text-slate-500 dark:text-slate-400 text-center">
+          <Text className="text-2xl font-bold text-slate-900 dark:text-white">
+            Verify your email
+          </Text>
+          <Text className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">
             {email ? `We sent a code to ${email}` : 'Enter your email and the verification code'}
           </Text>
         </View>
 
         {!emailFromUrl && (
           <View className="mb-4">
-            <View className="flex-row items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3">
+            <View className="flex-row items-center rounded-xl border border-slate-200 bg-white px-3 dark:border-slate-700 dark:bg-slate-900">
               <Feather name="mail" size={18} color="#94a3b8" />
               <TextInput
                 value={email}
@@ -132,7 +130,7 @@ export default function VerifyEmailScreen() {
             placeholderTextColor="#94a3b8"
             keyboardType="number-pad"
             maxLength={6}
-            className="h-12 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 text-center text-lg font-semibold text-slate-900 dark:text-white"
+            className="h-12 rounded-xl border border-slate-200 bg-white px-4 text-center text-lg font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </View>
 
@@ -156,7 +154,9 @@ export default function VerifyEmailScreen() {
         </Pressable>
 
         <View className="mt-6 items-center">
-          <Text className="text-sm text-slate-500 dark:text-slate-400">Didn&apos;t receive the code?</Text>
+          <Text className="text-sm text-slate-500 dark:text-slate-400">
+            Didn&apos;t receive the code?
+          </Text>
           <Pressable
             onPress={handleResend}
             disabled={isResending || resendCooldown > 0 || !email}
@@ -164,9 +164,7 @@ export default function VerifyEmailScreen() {
             {isResending ? (
               <View className="flex-row items-center">
                 <ActivityIndicator size="small" color="#60a5fa" />
-                <Text className="ml-2 text-sm text-blue-600/80 dark:text-blue-400">
-                  Sending...
-                </Text>
+                <Text className="ml-2 text-sm text-blue-600/80 dark:text-blue-400">Sending...</Text>
               </View>
             ) : resendCooldown > 0 ? (
               <Text className="text-sm text-slate-400">Resend in {resendCooldown}s</Text>

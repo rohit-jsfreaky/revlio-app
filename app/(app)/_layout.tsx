@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
-import { Stack, router } from 'expo-router';
+import { router } from 'expo-router';
+import { Drawer } from 'expo-router/drawer';
 
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { clearAuthToken } from '@/lib/auth-token';
+import { AppDrawerContent } from '@/components/layout/AppDrawerContent';
 
 export default function AppLayout() {
   const { session, loading } = useAuthSession();
@@ -24,5 +26,16 @@ export default function AppLayout() {
     );
   }
 
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <Drawer
+      screenOptions={{
+        headerShown: false,
+        drawerType: 'slide',
+        drawerStyle: {
+          width: 280,
+        },
+      }}
+      drawerContent={(props) => <AppDrawerContent {...props} />}
+    />
+  );
 }

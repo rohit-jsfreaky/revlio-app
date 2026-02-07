@@ -44,7 +44,10 @@ export function useGoogleAuth() {
         router.replace('/(app)/onboarding');
       }
     } catch (err) {
-      Alert.alert('Google sign-in failed', err instanceof Error ? err.message : 'Something went wrong');
+      Alert.alert(
+        'Google sign-in failed',
+        err instanceof Error ? err.message : 'Something went wrong'
+      );
     }
   }, []);
 

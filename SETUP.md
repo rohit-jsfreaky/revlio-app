@@ -159,3 +159,15 @@ We use `react-native-keyboard-controller` for better keyboard handling on iOS an
 - You need a **development build** (or EAS build) to test it.
 
 Reference: Expo docs for Keyboard Controller.
+
+## 10) UI library, drawer, sheets, and caching
+
+We use:
+- `react-native-paper` for UI primitives (Appbar, Drawer, Cards).
+- `@gorhom/bottom-sheet` for sheet / modal behavior.
+- `@tanstack/react-query` for API caching and request orchestration.
+- `expo-router/drawer` + `@react-navigation/drawer` for the sidebar layout.
+
+Notes:
+- Bottom sheet requires `react-native-gesture-handler` and `react-native-reanimated`.
+- The app root is already wrapped in `GestureHandlerRootView` and `KeyboardProvider`.

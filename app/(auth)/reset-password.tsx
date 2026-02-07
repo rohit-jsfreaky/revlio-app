@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Pressable,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { Link, router, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 
@@ -84,15 +77,17 @@ export default function ResetPasswordScreen() {
           <View className="mb-4 h-12 w-12 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-950/40">
             <Feather name="shield" size={20} color="#34d399" />
           </View>
-          <Text className="text-2xl font-bold text-slate-900 dark:text-white">Set new password</Text>
-          <Text className="mt-2 text-sm text-slate-500 dark:text-slate-400 text-center">
+          <Text className="text-2xl font-bold text-slate-900 dark:text-white">
+            Set new password
+          </Text>
+          <Text className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">
             Enter the code and your new password
           </Text>
         </View>
 
         {!emailFromUrl && (
           <View className="mb-4">
-            <View className="flex-row items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3">
+            <View className="flex-row items-center rounded-xl border border-slate-200 bg-white px-3 dark:border-slate-700 dark:bg-slate-900">
               <Feather name="mail" size={18} color="#94a3b8" />
               <TextInput
                 value={email}
@@ -108,7 +103,7 @@ export default function ResetPasswordScreen() {
         )}
 
         {emailFromUrl ? (
-          <View className="mb-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
+          <View className="mb-4 rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
             <Text className="text-xs text-slate-500 dark:text-slate-400">Reset code sent to</Text>
             <Text className="text-sm font-medium text-slate-900 dark:text-white">{email}</Text>
           </View>
@@ -123,12 +118,12 @@ export default function ResetPasswordScreen() {
             placeholderTextColor="#94a3b8"
             keyboardType="number-pad"
             maxLength={6}
-            className="h-12 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 text-center text-lg font-semibold text-slate-900 dark:text-white"
+            className="h-12 rounded-xl border border-slate-200 bg-white px-4 text-center text-lg font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </View>
 
         <View className="mb-4">
-          <View className="flex-row items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3">
+          <View className="flex-row items-center rounded-xl border border-slate-200 bg-white px-3 dark:border-slate-700 dark:bg-slate-900">
             <Feather name="lock" size={18} color="#94a3b8" />
             <TextInput
               value={password}
@@ -145,7 +140,7 @@ export default function ResetPasswordScreen() {
         </View>
 
         <View className="mb-2">
-          <View className="flex-row items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3">
+          <View className="flex-row items-center rounded-xl border border-slate-200 bg-white px-3 dark:border-slate-700 dark:bg-slate-900">
             <Feather name="lock" size={18} color="#94a3b8" />
             <TextInput
               value={confirmPassword}

@@ -179,7 +179,10 @@ export default function OnboardingScreen() {
       Alert.alert('Welcome to Revlio', 'Profile completed successfully.');
       router.replace('/(app)');
     } catch (error) {
-      Alert.alert('Onboarding failed', error instanceof Error ? error.message : 'Something went wrong');
+      Alert.alert(
+        'Onboarding failed',
+        error instanceof Error ? error.message : 'Something went wrong'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -201,7 +204,9 @@ export default function OnboardingScreen() {
   return (
     <AuthShell>
       <View className="mb-8 items-center">
-        <Text className="text-2xl font-bold text-slate-900 dark:text-white">Complete your profile</Text>
+        <Text className="text-2xl font-bold text-slate-900 dark:text-white">
+          Complete your profile
+        </Text>
         <Text className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           Help us personalize your experience
         </Text>
@@ -221,7 +226,7 @@ export default function OnboardingScreen() {
 
             <View className="items-center">
               <Pressable onPress={handleAvatarPick} className="items-center">
-                <View className="h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-slate-100 dark:border-slate-800 bg-slate-100 dark:bg-slate-800">
+                <View className="h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-slate-100 bg-slate-100 dark:border-slate-800 dark:bg-slate-800">
                   {avatarPreview ? (
                     <Image source={{ uri: avatarPreview }} className="h-full w-full" />
                   ) : (
@@ -233,7 +238,7 @@ export default function OnboardingScreen() {
                     </View>
                   ) : null}
                 </View>
-                <View className="-mt-8 self-end mr-6 rounded-full bg-blue-600 p-2">
+                <View className="-mt-8 mr-6 self-end rounded-full bg-blue-600 p-2">
                   <Feather name="camera" size={14} color="white" />
                 </View>
                 <Text className="mt-2 text-xs text-slate-500">Tap to upload (optional)</Text>
@@ -241,13 +246,15 @@ export default function OnboardingScreen() {
             </View>
 
             <View>
-              <Text className="mb-2 text-sm text-slate-600 dark:text-slate-300">Display Name *</Text>
+              <Text className="mb-2 text-sm text-slate-600 dark:text-slate-300">
+                Display Name *
+              </Text>
               <TextInput
                 value={name}
                 onChangeText={setName}
                 placeholder="Your name"
                 placeholderTextColor="#94a3b8"
-                className="h-12 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 text-slate-900 dark:text-white"
+                className="h-12 rounded-xl border border-slate-200 bg-white px-4 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             </View>
 
@@ -260,14 +267,16 @@ export default function OnboardingScreen() {
                 placeholderTextColor="#94a3b8"
                 multiline
                 maxLength={300}
-                className="text-start min-h-[96px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-slate-900 dark:text-white"
+                className="min-h-[96px] rounded-xl border border-slate-200 bg-white px-4 py-3 text-start text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
               <Text className="mt-1 text-right text-xs text-slate-400">{bio.length}/300</Text>
             </View>
 
             <View>
-              <Text className="mb-2 text-sm text-slate-600 dark:text-slate-300">Website / Portfolio</Text>
-              <View className="flex-row items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3">
+              <Text className="mb-2 text-sm text-slate-600 dark:text-slate-300">
+                Website / Portfolio
+              </Text>
+              <View className="flex-row items-center rounded-xl border border-slate-200 bg-white px-3 dark:border-slate-700 dark:bg-slate-900">
                 <Feather name="globe" size={16} color="#94a3b8" />
                 <TextInput
                   value={website}
@@ -334,7 +343,7 @@ export default function OnboardingScreen() {
               </View>
             ) : null}
 
-            <View className="flex-row items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3">
+            <View className="flex-row items-center rounded-xl border border-slate-200 bg-white px-3 dark:border-slate-700 dark:bg-slate-900">
               <Feather name="search" size={16} color="#94a3b8" />
               <TextInput
                 value={skillSearch}
@@ -350,9 +359,7 @@ export default function OnboardingScreen() {
                 <Pressable
                   onPress={() => setSelectedCategory(null)}
                   className={`rounded-full px-3 py-1 ${
-                    !selectedCategory
-                      ? 'bg-blue-600'
-                      : 'bg-slate-100 dark:bg-slate-800'
+                    !selectedCategory ? 'bg-blue-600' : 'bg-slate-100 dark:bg-slate-800'
                   }`}>
                   <Text
                     className={`text-xs font-medium ${
@@ -366,13 +373,13 @@ export default function OnboardingScreen() {
                     key={cat}
                     onPress={() => setSelectedCategory(cat)}
                     className={`rounded-full px-3 py-1 ${
-                      selectedCategory === cat
-                        ? 'bg-blue-600'
-                        : 'bg-slate-100 dark:bg-slate-800'
+                      selectedCategory === cat ? 'bg-blue-600' : 'bg-slate-100 dark:bg-slate-800'
                     }`}>
                     <Text
                       className={`text-xs font-medium ${
-                        selectedCategory === cat ? 'text-white' : 'text-slate-600 dark:text-slate-300'
+                        selectedCategory === cat
+                          ? 'text-white'
+                          : 'text-slate-600 dark:text-slate-300'
                       }`}>
                       {cat}
                     </Text>
@@ -381,7 +388,7 @@ export default function OnboardingScreen() {
               </View>
             </ScrollView>
 
-            <View className="max-h-64 rounded-xl border border-slate-200 dark:border-slate-700 p-2">
+            <View className="max-h-64 rounded-xl border border-slate-200 p-2 dark:border-slate-700">
               <ScrollView nestedScrollEnabled>
                 <View className="flex-row flex-wrap gap-2">
                   {filteredSkills.slice(0, 60).map((skill) => {
@@ -402,7 +409,12 @@ export default function OnboardingScreen() {
                           {skill.name}
                         </Text>
                         {selected ? (
-                          <Feather name="check" size={14} color="#2563eb" style={{ marginLeft: 6 }} />
+                          <Feather
+                            name="check"
+                            size={14}
+                            color="#2563eb"
+                            style={{ marginLeft: 6 }}
+                          />
                         ) : null}
                       </Pressable>
                     );
@@ -422,7 +434,7 @@ export default function OnboardingScreen() {
         {step > 1 ? (
           <Pressable
             onPress={() => setStep((prev) => prev - 1)}
-            className="flex-row items-center rounded-xl border border-slate-200 dark:border-slate-700 px-4 py-2">
+            className="flex-row items-center rounded-xl border border-slate-200 px-4 py-2 dark:border-slate-700">
             <Feather name="arrow-left" size={16} color="#334155" />
             <Text className="ml-2 text-sm text-slate-700 dark:text-slate-200">Back</Text>
           </Pressable>

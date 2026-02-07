@@ -8,7 +8,7 @@ type SkillPillProps = {
 
 export function SkillPill({ label, onRemove }: SkillPillProps) {
   return (
-    <View className="flex-row items-center rounded-full bg-blue-100 dark:bg-blue-900/30 px-3 py-1">
+    <View className="flex-row items-center rounded-full bg-blue-100 px-3 py-1 dark:bg-blue-900/30">
       <Text className="text-sm text-blue-700 dark:text-blue-300">{label}</Text>
       {onRemove ? (
         <Pressable onPress={onRemove} className="ml-1">

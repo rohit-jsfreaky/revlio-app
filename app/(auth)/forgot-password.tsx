@@ -42,14 +42,16 @@ export default function ForgotPasswordScreen() {
           <View className="mb-4 h-12 w-12 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-950/40">
             <Feather name="key" size={20} color="#60a5fa" />
           </View>
-          <Text className="text-2xl font-bold text-slate-900 dark:text-white">Forgot password?</Text>
-          <Text className="mt-2 text-sm text-slate-500 dark:text-slate-400 text-center">
+          <Text className="text-2xl font-bold text-slate-900 dark:text-white">
+            Forgot password?
+          </Text>
+          <Text className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">
             No worries, we&apos;ll send you reset instructions
           </Text>
         </View>
 
         <View className="mb-4">
-          <View className="flex-row items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3">
+          <View className="flex-row items-center rounded-xl border border-slate-200 bg-white px-3 dark:border-slate-700 dark:bg-slate-900">
             <Feather name="mail" size={18} color="#94a3b8" />
             <TextInput
               value={email}

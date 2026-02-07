@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Pressable,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { Link, router } from 'expo-router';
 import { Feather, FontAwesome } from '@expo/vector-icons';
 
@@ -63,7 +56,10 @@ export default function SignInScreen() {
         router.replace('/(app)');
       }
     } catch (error) {
-      Alert.alert('Sign in failed', error instanceof Error ? error.message : 'Something went wrong');
+      Alert.alert(
+        'Sign in failed',
+        error instanceof Error ? error.message : 'Something went wrong'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -80,7 +76,7 @@ export default function SignInScreen() {
         </View>
 
         <View className="mb-4">
-          <View className="flex-row items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3">
+          <View className="flex-row items-center rounded-xl border border-slate-200 bg-white px-3 dark:border-slate-700 dark:bg-slate-900">
             <Feather name="mail" size={18} color="#94a3b8" />
             <TextInput
               value={email}
@@ -95,7 +91,7 @@ export default function SignInScreen() {
         </View>
 
         <View className="mb-2">
-          <View className="flex-row items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3">
+          <View className="flex-row items-center rounded-xl border border-slate-200 bg-white px-3 dark:border-slate-700 dark:bg-slate-900">
             <Feather name="lock" size={18} color="#94a3b8" />
             <TextInput
               value={password}
@@ -146,7 +142,7 @@ export default function SignInScreen() {
 
         <Pressable
           onPress={signInWithGoogle}
-          className="h-12 w-full flex-row items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+          className="h-12 w-full flex-row items-center justify-center rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
           <FontAwesome name="google" size={18} color="#6b7280" />
           <Text className="ml-2 text-slate-700 dark:text-slate-200">Continue with Google</Text>
         </Pressable>
